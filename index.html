@@ -105,7 +105,7 @@ h2{font-size:clamp(32px,4.2vw,48px);font-weight:700;margin-bottom:14px}
 .cta li a:hover{background:rgba(255,255,255,.1)}
 footer{padding:30px 0;color:var(--muted);font-size:15px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@media (max-width:860px){
+@media (max-width:980px){
 .links{display:none;position:absolute;left:0;right:0;top:68px;background:var(--deep);flex-direction:column;align-items:flex-start;padding:14px 24px 20px}
 .links.open{display:flex}.tbtn{margin:6px 0 0}#menu{display:block;background:none;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;padding:7px 16px}
 .hero .wrap{grid-template-columns:1fr;gap:40px;padding-top:40px;padding-bottom:64px}
@@ -113,24 +113,32 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .facts .wrap{grid-template-columns:1fr 1fr}.facts div:nth-child(3){border-left:0;padding-left:0}
 .about,.cta{grid-template-columns:1fr;gap:28px}.steps,.skills,.projects{grid-template-columns:1fr}
 .cta{padding:34px 26px}section{padding:64px 0}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rise{animation:none}.fillbar{transition:none}}
+#prog{height:3px;width:0;background:linear-gradient(90deg,var(--lime),var(--blue))}
+.role-line{font:600 21px 'Bricolage Grotesque',sans-serif;color:#D7E8DB;margin:22px 0 0}.role-line b{color:var(--lime)}#typed::after{content:"|";margin-left:2px;animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:0}}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}
+.gamebox{position:relative;max-width:520px;margin:0 auto;border-radius:26px;overflow:hidden;background:var(--deep);border:1px solid var(--line);box-shadow:0 24px 60px rgba(12,47,27,.25)}
+.gamebox canvas{display:block;width:100%;height:auto;touch-action:none;cursor:ew-resize}
+.hud{display:flex;justify-content:space-between;padding:12px 20px;color:#fff;background:rgba(0,0,0,.3);font-weight:500}.hud b{color:var(--lime);font-family:'Bricolage Grotesque',sans-serif;font-size:18px;margin-left:4px}
+.ov{position:absolute;inset:48px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:rgba(12,47,27,.86);color:#fff;gap:12px;padding:24px}.ov h3{font-size:30px}.ov p{margin:0;color:#C5D6C9;max-width:30ch}.ov.hide{display:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rise{animation:none}.fillbar{transition:none}.rv{opacity:1;transform:none;transition:none}#typed::after{animation:none}}
 </style>
 </head>
 <body>
 <header><div class="wrap"><nav>
 <a class="logo" href="#top"><i></i>Rafiqh</a>
 <div class="links" id="links">
-<a href="#tentang">Tentang</a><a href="#cita-cita">Cita-cita</a><a href="#keahlian">Keahlian</a><a href="#pendidikan">Pendidikan</a><a href="#pengalaman">Pengalaman</a><a href="#proyek">Proyek</a><a href="#kontak">Kontak</a>
+<a href="#tentang">Tentang</a><a href="#cita-cita">Cita-cita</a><a href="#keahlian">Keahlian</a><a href="#pendidikan">Pendidikan</a><a href="#pengalaman">Pengalaman</a><a href="#proyek">Proyek</a><a href="#game">Game</a><a href="#kontak">Kontak</a>
 <button class="tbtn" id="theme" aria-label="Ganti tema terang atau gelap">Tema</button>
 </div>
 <button id="menu" aria-label="Buka menu" aria-expanded="false">Menu</button>
-</nav></div></header>
+</nav></div><div id="prog"></div></header>
 
 <main id="top">
 <div class="hero"><div class="wrap">
 <div>
 <div class="status rise"><b></b>Terbuka untuk magang dan PKL</div>
 <h1 class="rise d1">M. Rafiqh <span>Faith Ghafar</span></h1>
+<p class="role-line rise d2">Saya adalah <b id="typed"></b></p>
 <p class="lead rise d2">Siswa jurusan RPL di SMK Farmasi Cendikia Farma Husada yang suka membuat website dan aplikasi. Saya ingin membangun sistem digital yang rapi, cepat, dan mudah dipakai.</p>
 <div class="btns rise d3"><a class="btn fill" href="#proyek">Lihat proyek saya</a><a class="btn" href="#kontak">Hubungi saya</a></div>
 </div>
@@ -215,6 +223,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <div class="pbody"><h3>Aplikasi inventaris barang</h3><p>Aplikasi untuk mendata barang sekolah: tambah, ubah, hapus, dan lihat stok dalam satu tempat.</p><div class="chips"><span>PHP</span><span>MySQL</span></div></div></article>
 </div></div></section>
 
+<section id="game"><div class="wrap">
+<h2>Game: Tangkap Kode</h2>
+<p class="sub">Geser wajah Rafiqh untuk menangkap kode HTML, CSS, JS, PHP, dan SQL. Hindari bug karena nyawa hanya tiga.</p>
+<div class="gamebox">
+<div class="hud"><span>Skor<b id="gs">0</b></span><span>Terbaik<b id="gb">0</b></span><span>Nyawa<b id="gl">3</b></span></div>
+<canvas id="gc" aria-label="Game Tangkap Kode: geser wajah untuk menangkap kode"></canvas>
+<div class="ov" id="gov"><h3 id="got">Tangkap Kode</h3><p id="gop">Geser dengan jari, mouse, atau tombol panah kiri dan kanan.</p><button class="btn fill" id="gstart">Mulai main</button></div>
+</div></div></section>
 <section id="kontak" style="padding-top:0"><div class="wrap">
 <div class="cta">
 <div><h2>Mari terhubung</h2><p>Punya peluang magang, PKL, atau proyek? Saya senang berdiskusi.</p></div>
@@ -239,6 +255,43 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es
 var secs=[].slice.call(document.querySelectorAll('main section[id]')),als=[].slice.call(links.querySelectorAll('a'));
 function spy(){var y=window.scrollY+120,cur='';secs.forEach(function(s){if(s.offsetTop<=y)cur=s.id;});als.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+cur);});}
 window.addEventListener('scroll',spy,{passive:true});spy();
+})();
+</script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var tp=$('typed'),rl=['Siswa RPL','Web developer pemula','Pembelajar yang teliti'],ri=0,ci=0,del=false;
+function tick(){var w=rl[ri];ci+=del?-1:1;tp.textContent=w.slice(0,ci);var d=del?40:85;if(!del&&ci===w.length){del=true;d=1400}else if(del&&ci===0){del=false;ri=(ri+1)%rl.length;d=300}setTimeout(tick,d)}
+if(rm)tp.textContent=rl[0];else tick();
+var pr=$('prog');addEventListener('scroll',function(){var h=document.documentElement.scrollHeight-innerHeight;pr.style.width=(h>0?scrollY/h*100:0)+'%'},{passive:true});
+if(!rm&&'IntersectionObserver' in window){var rv=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll('main section .wrap > *').forEach(function(n){n.classList.add('rv');rv.observe(n)})}
+var cv=$('gc'),ctx=cv.getContext('2d'),W=480,H=600,dpr=Math.min(window.devicePixelRatio||1,2);
+cv.width=W*dpr;cv.height=H*dpr;ctx.scale(dpr,dpr);
+var img=document.querySelector('.capsule img'),best=0;
+try{best=+localStorage.getItem('rf-best')||0}catch(e){}
+var st={on:false,score:0,lives:3,items:[],x:W/2,tx:W/2,t:0},words=['HTML','CSS','JS','PHP','SQL'];
+function upd(){$('gs').textContent=st.score;$('gb').textContent=best;$('gl').textContent=st.lives}
+function face(x,y,r){ctx.save();ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.clip();
+if(img&&img.complete&&img.naturalWidth){var k=img.naturalWidth/1024;ctx.drawImage(img,250*k,170*k,520*k,520*k,x-r,y-r,2*r,2*r)}else{ctx.fillStyle='#2E8B4F';ctx.fillRect(x-r,y-r,2*r,2*r)}
+ctx.restore();ctx.lineWidth=4;ctx.strokeStyle='#B9F0C4';ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.stroke()}
+function draw(){var g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0C2F1B');g.addColorStop(1,'#14502D');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ctx.textAlign='center';ctx.textBaseline='middle';
+st.items.forEach(function(o){if(o.bug){ctx.font='30px sans-serif';ctx.fillText('🐛',o.x,o.y)}else{ctx.font='700 18px Figtree,sans-serif';var w=ctx.measureText(o.w).width;ctx.lineWidth=28;ctx.lineCap='round';ctx.strokeStyle='#B9F0C4';ctx.beginPath();ctx.moveTo(o.x-w/2,o.y);ctx.lineTo(o.x+w/2,o.y);ctx.stroke();ctx.fillStyle='#0C2F1B';ctx.fillText(o.w,o.x,o.y+1)}});
+face(st.x,H-60,38)}
+function spawn(){var bug=Math.random()<Math.min(.25+st.score/200,.45);st.items.push({x:30+Math.random()*(W-60),y:-20,bug:bug,w:words[Math.random()*words.length|0],v:2.4+Math.random()*1.2+Math.min(st.score/30,3)})}
+function end(){st.on=false;if(st.score>best){best=st.score;try{localStorage.setItem('rf-best',best)}catch(e){}}upd();$('got').textContent='Game selesai';$('gop').textContent='Skor kamu '+st.score+'. Skor terbaik '+best+'.';$('gstart').textContent='Main lagi';$('gov').classList.remove('hide')}
+function step(){if(!st.on)return;st.t++;st.tx=Math.max(38,Math.min(W-38,st.tx));st.x+=(st.tx-st.x)*.25;
+if(st.t%Math.max(20,48-(st.score>>1))===0)spawn();
+for(var i=st.items.length-1;i>=0;i--){var o=st.items[i];o.y+=o.v;
+if(o.y>H-100&&o.y<H-30&&Math.abs(o.x-st.x)<48){st.items.splice(i,1);if(o.bug)st.lives--;else st.score++;upd();if(st.lives<=0){draw();end();return}}
+else if(o.y>H+30)st.items.splice(i,1)}
+draw();requestAnimationFrame(step)}
+function pos(e){var r=cv.getBoundingClientRect();st.tx=(e.clientX-r.left)/r.width*W}
+cv.addEventListener('pointermove',pos);cv.addEventListener('pointerdown',pos);
+addEventListener('keydown',function(e){if(!st.on)return;if(e.key==='ArrowLeft'){st.tx-=50;e.preventDefault()}if(e.key==='ArrowRight'){st.tx+=50;e.preventDefault()}});
+$('gstart').addEventListener('click',function(){if(st.on)return;st.score=0;st.lives=3;st.items=[];st.x=st.tx=W/2;st.t=0;upd();$('gov').classList.add('hide');st.on=true;step()});
+upd();draw();if(img&&!img.complete)img.addEventListener('load',draw);
 })();
 </script>
 </body>
